@@ -255,6 +255,16 @@
 #define M68K_EMULATE_PMMU           M68K_OPT_ON
 #endif
 
+/*
+ * Emulate the FPU (68881/68882 and the 68040's): this needs SoftFloat
+ * (softfloat/). Turn it off when only CPUs without an FPU are used: the FPU
+ * opcodes then take the 1111 exception, and softfloat/ is not needed.
+ * The PMMU code uses the FPU code, so M68K_EMULATE_PMMU must be off too.
+ */
+#ifndef M68K_EMULATE_FPU
+#define M68K_EMULATE_FPU            M68K_OPT_ON
+#endif
+
 /* ----------------------------- COMPATIBILITY ---------------------------- */
 
 /* The following options set optimizations that violate the current ANSI

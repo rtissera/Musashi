@@ -48,8 +48,18 @@ extern void m68ki_build_opcode_table(void);
 #include "m68kops.h"
 #include "m68kcpu.h"
 
+#if M68K_EMULATE_FPU
 #include "m68kfpu.c"
 #include "m68kmmu.h" // uses some functions from m68kfpu.c which are static !
+#else
+#if M68K_EMULATE_PMMU
+#error "M68K_EMULATE_PMMU needs M68K_EMULATE_FPU"
+#endif
+/* No FPU: its opcodes are unimplemented instructions */
+void m68040_fpu_op0(void) { m68ki_exception_1111(); }
+void m68040_fpu_op1(void) { m68ki_exception_1111(); }
+void m68881_mmu_ops(void) { m68ki_exception_1111(); }
+#endif
 
 /* ======================================================================== */
 /* ================================= DATA ================================= */

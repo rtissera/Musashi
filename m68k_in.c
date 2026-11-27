@@ -3527,7 +3527,7 @@ M68KMAKE_OP(chk2cmp2, 8, ., pcdi)
 		sint upper_bound = m68ki_read_pcrel_8(ea + 1);
 
 		if(!BIT_F(word2))
-			compare = (int32)(int8)compare;
+			compare = (sint32)(sint8)compare;
       
 		FLAG_Z = !((upper_bound==compare) || (lower_bound==compare));  // JFF: | => ||
 
@@ -3554,7 +3554,7 @@ M68KMAKE_OP(chk2cmp2, 8, ., pcix)
 		sint upper_bound = m68ki_read_pcrel_8(ea + 1);
 
 		if(!BIT_F(word2))
-			compare = (int32)(int8)compare;
+			compare = (sint32)(sint8)compare;
 		FLAG_Z = !((upper_bound==compare) || (lower_bound==compare));  // JFF: | => ||, faster operation short circuits
 
     FLAG_C = (lower_bound <= upper_bound ? compare < lower_bound || compare > upper_bound : compare > upper_bound || compare < lower_bound) << 8;
@@ -3575,11 +3575,11 @@ M68KMAKE_OP(chk2cmp2, 8, ., .)
 		uint word2 = OPER_I_16();
 		sint compare = REG_DA[(word2 >> 12) & 15]&0xff;
 		uint ea = M68KMAKE_GET_EA_AY_8;
-		sint lower_bound = (int8)m68ki_read_8(ea);
-		sint upper_bound = (int8)m68ki_read_8(ea + 1);
+		sint lower_bound = (sint8)m68ki_read_8(ea);
+		sint upper_bound = (sint8)m68ki_read_8(ea + 1);
 
 		if(!BIT_F(word2))
-			compare = (int32)(int8)compare;
+			compare = (sint32)(sint8)compare;
       
  		FLAG_Z = !((upper_bound==compare) || (lower_bound==compare));  // JFF: | => ||
 
@@ -3600,11 +3600,11 @@ M68KMAKE_OP(chk2cmp2, 16, ., pcdi)
 		uint word2 = OPER_I_16();
 		sint compare = REG_DA[(word2 >> 12) & 15]&0xffff;
 		uint ea = EA_PCDI_16();
-		sint lower_bound = (int16)m68ki_read_pcrel_16(ea);
-		sint upper_bound = (int16)m68ki_read_pcrel_16(ea + 2);
+		sint lower_bound = (sint16)m68ki_read_pcrel_16(ea);
+		sint upper_bound = (sint16)m68ki_read_pcrel_16(ea + 2);
 
 		if(!BIT_F(word2))
-			compare = (int32)(int16)compare;
+			compare = (sint32)(sint16)compare;
  		FLAG_Z = !((upper_bound==compare) || (lower_bound==compare));  // JFF: | => ||
 
     FLAG_C = (lower_bound <= upper_bound ? compare < lower_bound || compare > upper_bound : compare > upper_bound || compare < lower_bound) << 8;
@@ -3624,11 +3624,11 @@ M68KMAKE_OP(chk2cmp2, 16, ., pcix)
 		uint word2 = OPER_I_16();
 		sint compare = REG_DA[(word2 >> 12) & 15]&0xffff;
 		uint ea = EA_PCIX_16();
-		sint lower_bound = (int16)m68ki_read_pcrel_16(ea);
-		sint upper_bound = (int16)m68ki_read_pcrel_16(ea + 2);
+		sint lower_bound = (sint16)m68ki_read_pcrel_16(ea);
+		sint upper_bound = (sint16)m68ki_read_pcrel_16(ea + 2);
 
 		if(!BIT_F(word2))
-			compare = (int32)(int16)compare;
+			compare = (sint32)(sint16)compare;
  		FLAG_Z = !((upper_bound==compare) || (lower_bound==compare));  // JFF: | => ||
 
     FLAG_C = (lower_bound <= upper_bound ? compare < lower_bound || compare > upper_bound : compare > upper_bound || compare < lower_bound) << 8;
@@ -3648,11 +3648,11 @@ M68KMAKE_OP(chk2cmp2, 16, ., .)
 		uint word2 = OPER_I_16();
 		sint compare = REG_DA[(word2 >> 12) & 15]&0xffff;
 		uint ea = M68KMAKE_GET_EA_AY_16;
-		sint lower_bound = (int16)m68ki_read_16(ea);
-		sint upper_bound = (int16)m68ki_read_16(ea + 2);
+		sint lower_bound = (sint16)m68ki_read_16(ea);
+		sint upper_bound = (sint16)m68ki_read_16(ea + 2);
 
 		if(!BIT_F(word2))
-			compare = (int32)(int16)compare;
+			compare = (sint32)(sint16)compare;
  		FLAG_Z = !((upper_bound==compare) || (lower_bound==compare));  // JFF: | => ||
 
         FLAG_C = (lower_bound <= upper_bound ? compare < lower_bound || compare > upper_bound : compare > upper_bound || compare < lower_bound) << 8;
